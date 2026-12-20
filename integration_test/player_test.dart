@@ -23,6 +23,7 @@ const dts10gb =
     '${root}English%20Movies%20%281080p%29/%281995%29%201080p%20%26%20Before/Pulp%20Fiction%20%281994%29%201080p/';
 const dvdSubs = '${root}IMDb%20Top-250%20Movies/198.%20Wild%20Tales%20%282014%29%201080p/';
 const pgsSubs = '${root}English%20Movies%20%281080p%29/%281996%29%201080p/Swingers%20%281996%29%201080p/';
+const dvdSubs26 = '${root}IMDb%20Top-250%20Movies/186.%20The%20Grand%20Budapest%20Hotel%20%282014%29%201080p/';
 const sidecarFolder =
     '${root}Animation%20Movies/%282013%29/Batman-The%20Dark%20Knight%20Returns%2C%20Part%202%20%282013%29%20720p/';
 
@@ -189,6 +190,7 @@ void main() {
   // Image subtitles: DVD (VobSub) and Blu-ray (PGS) tracks are offered and render.
   for (final (folder, name, codec) in [
     (dvdSubs, 'Wild Tales', 'dvd_subtitle'),
+    (dvdSubs26, 'Grand Budapest', 'dvd_subtitle'),
     (pgsSubs, 'Swingers', 'hdmv_pgs_subtitle'),
   ]) {
     testWidgets('image subtitles render: $codec ($name)', (tester) async {
@@ -197,6 +199,9 @@ void main() {
       final img = c.subtitleOptions.firstWhere((o) => o.track?.codec == codec);
       await deepSeek(c, 0.2);
       await c.selectSubtitle(img);
+      // mpv drops back to sid=no when it has no decoder for the codec (PGS on the old Android libmpv).
+      await Future<void>.delayed(const Duration(seconds: 2));
+      expect(await prop(c, 'sid'), img.track!.id, reason: 'mpv turned the $codec track off (no decoder?)');
       final shown = await imageSubtitleShown(c);
       expect(shown, isNotNull, reason: 'no $codec subtitle appeared');
       log('  ${img.label}: subtitle at ${shown}s');

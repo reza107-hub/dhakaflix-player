@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3 – Blu-ray subtitles on Android and Windows
+
+- Blu-ray (PGS) picture subtitles now show on Android and Windows, for
+  example in Swingers. 1.1.2 listed them in the menu, but the bundled video
+  library had no decoder for them, so they stayed blank there (Linux was fine).
+  Android now ships the `full` libmpv build and Windows the shinchiro libmpv
+  build; both include every FFmpeg decoder.
+
 ## 1.1.2 – picture subtitles
 
 - Picture subtitles now show. Many Blu-ray rips (for example Wild Tales,

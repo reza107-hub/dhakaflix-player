@@ -7,21 +7,22 @@ are compatible with GPL-3.0.
 ## Playback engine (bundled in the Android and Windows builds)
 
 The Android APK and the Windows build ship a prebuilt **libmpv** shared library
-(`libmpv.so` / `libmpv-2.dll`) that contains **mpv** and **FFmpeg**. Both were
-built in their LGPL configurations; checked from the build flags embedded in
-the binaries:
+(`libmpv.so` / `libmpv-2.dll`) that contains **mpv** and **FFmpeg**. Both
+builds include every FFmpeg decoder, so Blu-ray (PGS) subtitles play.
 
 | Platform | Source build | mpv | FFmpeg |
 |---|---|---|---|
-| Android (all ABIs) | [media-kit/libmpv-android-video-build v1.1.7](https://github.com/media-kit/libmpv-android-video-build/releases/tag/v1.1.7) | v0.36.0, `-Dgpl=false` → **LGPL-2.1-or-later** | n6.0, `--disable-gpl --disable-nonfree --enable-version3` → **LGPL-3.0-or-later** |
-| Windows x64 | [media-kit/libmpv-win32-video-build 2023-09-24](https://github.com/media-kit/libmpv-win32-video-build/releases/tag/2023-09-24) | v0.36.0, `-Dgpl=false` → **LGPL-2.1-or-later** | n6.0, `--disable-gpl --disable-nonfree --enable-version3` → **LGPL-3.0-or-later** |
+| Android (all ABIs) | [media-kit/libmpv-android-video-build v1.1.11](https://github.com/media-kit/libmpv-android-video-build/releases/tag/v1.1.11), `full` flavour ([flags](https://github.com/media-kit/libmpv-android-video-build/blob/main/buildscripts/flavors/full.sh)) | v0.36.0, `-Dgpl=false` → **LGPL-2.1-or-later** | `--disable-gpl --disable-nonfree --enable-version3` → **LGPL-3.0-or-later** |
+| Windows x64 | [shinchiro/mpv-winbuild-cmake 20261210](https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261210) (`mpv-dev-x86_64-20261210-git-afd386480c.7z`, mirrored on this repository's `deps-libmpv-20261210` release because shinchiro deletes old builds) | v0.42.0 (git afd386480), GPL build → **GPL-2.0-or-later** | GPL build → **GPL-3.0-or-later** |
 | Linux | Not bundled. The `.deb` uses the distribution's `libmpv2`/`libmpv1` package. | distro package | distro package |
 
-LGPL notes:
+Notes:
 
 - libmpv is a separate shared library. You can replace it with your own
   build: on Windows swap `libmpv-2.dll` next to the program; on Android
   rebuild the APK from this repository with a different libmpv.
+- The Windows build is GPL. This app is GPL-3.0, so that is allowed; the
+  app's own source is this repository.
 - Complete corresponding source for these libraries is available from the
   build repositories linked above (their build scripts pin the exact upstream
   sources), and from upstream: <https://github.com/mpv-player/mpv>,
@@ -49,8 +50,9 @@ Libraries linked into those libmpv builds (all GPL-3.0 compatible):
 | MuJS | ISC | | ✓ |
 | ANGLE (OpenGL ES on Windows) | BSD-3-Clause | | ✓ |
 
-The list of Windows libraries comes from the FFmpeg/mpv build flags of the
-binary. Its exact contents are set by the build repository above.
+The Windows column describes the earlier media-kit build. The shinchiro build
+links a larger set of libraries; its exact list and their licences are in
+that build repository's `packages/` folder.
 
 ## Dart / Flutter packages
 
