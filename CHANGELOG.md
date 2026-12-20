@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 – picture subtitles
+
+- Picture subtitles now show. Many Blu-ray rips (for example Wild Tales,
+  Swingers, Crazy, Stupid, Love and The Grand Budapest Hotel) only have PGS or
+  DVD subtitles inside the file. These were hidden before; now they are listed
+  in the subtitle menu with their language.
+
 ## 1.1.1 – smooth video on Linux
 
 - Fixed video lag on Linux. Video is now drawn on the GPU instead of the CPU

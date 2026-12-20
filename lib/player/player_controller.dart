@@ -15,9 +15,6 @@ import '../core/source.dart';
 import '../data/store.dart';
 import 'sidecar.dart';
 
-/// Subtitle codecs we hide in v1 (image based).
-const imageSubtitleCodecs = {'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle', 'xsub'};
-
 /// A subtitle choice shown in the menu: embedded track or sidecar file.
 class SubtitleOption {
   const SubtitleOption._(this.key, this.label, {this.track, this.sidecar});
@@ -145,11 +142,11 @@ class PlayerController extends ChangeNotifier {
   /// Audio tracks of the current file (real tracks only).
   List<AudioTrack> get audioTracks => player.state.tracks.audio.where((t) => t.id != 'auto' && t.id != 'no').toList();
 
-  /// Text subtitle options: embedded tracks then sidecar files. Image subs hidden.
+  /// Subtitle options: embedded tracks (text and image, e.g. PGS/VobSub) then sidecar files.
   List<SubtitleOption> get subtitleOptions => [
     SubtitleOption.off,
     for (final t in player.state.tracks.subtitle)
-      if (t.id != 'auto' && t.id != 'no' && !t.uri && !t.data && !imageSubtitleCodecs.contains(t.codec))
+      if (t.id != 'auto' && t.id != 'no' && !t.uri && !t.data)
         SubtitleOption._('emb:${t.id}:${t.language ?? ''}', trackLabel(t.language, t.title, t.id), track: t),
     ..._sidecars,
   ];

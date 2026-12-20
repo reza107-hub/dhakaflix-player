@@ -21,6 +21,8 @@ const hevcSeries =
 const ac3Ass = '${root}Animation%20Movies/%282004%29/Appleseed%20%282004%29%20720p%20%5BDual%20Audio%5D/';
 const dts10gb =
     '${root}English%20Movies%20%281080p%29/%281995%29%201080p%20%26%20Before/Pulp%20Fiction%20%281994%29%201080p/';
+const dvdSubs = '${root}IMDb%20Top-250%20Movies/198.%20Wild%20Tales%20%282014%29%201080p/';
+const pgsSubs = '${root}English%20Movies%20%281080p%29/%281996%29%201080p/Swingers%20%281996%29%201080p/';
 const sidecarFolder =
     '${root}Animation%20Movies/%282013%29/Batman-The%20Dark%20Knight%20Returns%2C%20Part%202%20%282013%29%20720p/';
 
@@ -71,6 +73,16 @@ void main() {
     for (var i = 0; i < seconds * 2; i++) {
       final t = await prop(c, 'sub-text');
       if (t != null && t.trim().isNotEmpty) return t.trim().replaceAll('\n', ' ');
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return null;
+  }
+
+  /// Waits until an image subtitle (PGS/VobSub) is on screen; returns its start time.
+  Future<String?> imageSubtitleShown(PlayerController c, {int seconds = 60}) async {
+    for (var i = 0; i < seconds * 2; i++) {
+      final t = await prop(c, 'sub-start');
+      if (t != null && t.isNotEmpty) return t;
       await Future<void>.delayed(const Duration(milliseconds: 500));
     }
     return null;
@@ -155,7 +167,7 @@ void main() {
     await stop(tester);
   });
 
-  testWidgets('AC3 x4 + embedded ASS (libass), PGS hidden', (tester) async {
+  testWidgets('AC3 x4 + embedded ASS (libass), PGS offered', (tester) async {
     final (e, sibs) = await pick(ac3Ass, 'Appleseed');
     final c = await start(tester, e, sibs);
     expect(await prop(c, 'audio-codec-name'), 'ac3');
@@ -164,15 +176,33 @@ void main() {
     await c.selectAudio(c.audioTracks[1]);
     expect(await advancing(c, pos), isTrue);
     final opts = c.subtitleOptions;
-    expect(opts.where((o) => o.track?.codec == 'hdmv_pgs_subtitle'), isEmpty, reason: 'PGS must be hidden');
+    expect(opts.where((o) => o.track?.codec == 'hdmv_pgs_subtitle'), isNotEmpty, reason: 'PGS must be offered');
     final ass = opts.firstWhere((o) => o.track?.codec == 'ass');
     await deepSeek(c, 0.2);
     await c.selectSubtitle(ass);
     final text = await subtitleText(c);
     expect(text, isNotNull);
-    log('  ASS text: "${text!.substring(0, text.length.clamp(0, 50))}" (${opts.length - 1} text options)');
+    log('  ASS text: "${text!.substring(0, text.length.clamp(0, 50))}" (${opts.length - 1} options)');
     await stop(tester);
   });
+
+  // Image subtitles: DVD (VobSub) and Blu-ray (PGS) tracks are offered and render.
+  for (final (folder, name, codec) in [
+    (dvdSubs, 'Wild Tales', 'dvd_subtitle'),
+    (pgsSubs, 'Swingers', 'hdmv_pgs_subtitle'),
+  ]) {
+    testWidgets('image subtitles render: $codec ($name)', (tester) async {
+      final (e, sibs) = await pick(folder, name);
+      final c = await start(tester, e, sibs);
+      final img = c.subtitleOptions.firstWhere((o) => o.track?.codec == codec);
+      await deepSeek(c, 0.2);
+      await c.selectSubtitle(img);
+      final shown = await imageSubtitleShown(c);
+      expect(shown, isNotNull, reason: 'no $codec subtitle appeared');
+      log('  ${img.label}: subtitle at ${shown}s');
+      await stop(tester);
+    });
+  }
 
   testWidgets('HEVC 10-bit 1080p DTS, 10 GB: deep seeks', (tester) async {
     final (e, sibs) = await pick(dts10gb, 'DTS');

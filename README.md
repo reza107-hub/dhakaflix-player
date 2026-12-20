@@ -43,7 +43,7 @@ several audio languages and styled subtitles.
 - **Browse** folders. Episodes are listed in natural order (E2 before E10).
 - **Plays directly**, with no conversion: H.264, HEVC/H.265 (including 10-bit), AC3, E-AC3, DTS, AAC and more. Hardware decoding is used when available.
 - **Audio track menu** with language names (Hindi, English, Korean…). It remembers the language you prefer.
-- **Subtitles**: built-in text subtitles (SRT, and ASS with its original styling) plus matching `.srt`/`.ass`/`.vtt` files in the same folder. You can change their size and timing.
+- **Subtitles**: built-in text subtitles (SRT, and ASS with its original styling), built-in picture subtitles (Blu-ray PGS and DVD), plus matching `.srt`/`.ass`/`.vtt` files in the same folder. You can change their size and timing.
 - **Versions menu**: switch between 720p / 1080p / 2160p copies of the same title without losing your place.
 - **Resume** where you stopped, and **Continue watching** on the home screen.
 - **Auto-play next episode** with a 5-second countdown you can cancel.
@@ -164,7 +164,6 @@ default, auto-play next episode and clear history.
 |---|---|
 | "DhakaFlix is not reachable" | Connect to your ISP's Wi-Fi or wired network. Open the address in a browser to check that it loads. |
 | A video won't play | Some very old files (FLV/WMV) may fail. Open an issue with the file path. |
-| No picture-based subtitles | PGS/DVD (image) subtitles aren't supported yet; only text subtitles are. |
 | Choppy HEVC on Linux | Install the VAAPI driver (see above). |
 | Windows: "Windows protected your PC" (SmartScreen) | **More info → Run anyway**. The app isn't code-signed. |
 | Windows: "Error 4551: An Application Control policy has blocked this file" | That's Smart App Control. There's no "Run anyway". See [Windows install](#windows) for your options. |
