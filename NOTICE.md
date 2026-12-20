@@ -4,9 +4,9 @@ DhakaFlix Player is licensed under the GNU General Public License v3.0
 (see `LICENSE`). It includes or uses the components below. Their licences
 are compatible with GPL-3.0.
 
-## Playback engine (bundled in the Android and Windows builds)
+## Playback engine (bundled in the Android, Windows and macOS builds)
 
-The Android APK and the Windows build ship a prebuilt **libmpv** shared library
+The Android APK, the Windows build and the macOS app ship a prebuilt **libmpv** shared library
 (`libmpv.so` / `libmpv-2.dll`) that contains **mpv** and **FFmpeg**. Both
 builds include every FFmpeg decoder, so Blu-ray (PGS) subtitles play.
 
@@ -14,6 +14,7 @@ builds include every FFmpeg decoder, so Blu-ray (PGS) subtitles play.
 |---|---|---|---|
 | Android (all ABIs) | [media-kit/libmpv-android-video-build v1.1.11](https://github.com/media-kit/libmpv-android-video-build/releases/tag/v1.1.11), `full` flavour ([flags](https://github.com/media-kit/libmpv-android-video-build/blob/main/buildscripts/flavors/full.sh)) | v0.36.0, `-Dgpl=false` → **LGPL-2.1-or-later** | `--disable-gpl --disable-nonfree --enable-version3` → **LGPL-3.0-or-later** |
 | Windows x64 | [shinchiro/mpv-winbuild-cmake 20261210](https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261210) (`mpv-dev-x86_64-20261210-git-afd386480c.7z`, mirrored on this repository's `deps-libmpv-20261210` release because shinchiro deletes old builds) | v0.42.0 (git afd386480), GPL build → **GPL-2.0-or-later** | GPL build → **GPL-3.0-or-later** |
+| macOS (universal) | [media-kit/libmpv-darwin-build v0.6.0](https://github.com/media-kit/libmpv-darwin-build/releases/tag/v0.6.0), `video-full` flavour | LGPL build → **LGPL-2.1-or-later** | LGPL build → **LGPL-3.0-or-later** |
 | Linux | Not bundled. The `.deb` uses the distribution's `libmpv2`/`libmpv1` package. | distro package | distro package |
 
 Notes:

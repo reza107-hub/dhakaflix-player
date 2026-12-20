@@ -104,3 +104,6 @@ dependency_overrides:
   # Patched copy: ships shinchiro libmpv (full FFmpeg, incl. PGS subtitles) instead of the media-kit build.
   media_kit_libs_windows_video:
     path: third_party/media_kit_libs_windows_video
+  # Patched copy: ships the "video-full" libmpv (all FFmpeg decoders, incl. PGS subtitles) instead of "video-default".
+  media_kit_libs_macos_video:
+    path: third_party/media_kit_libs_macos_video

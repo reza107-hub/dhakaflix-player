@@ -141,9 +141,37 @@ jobs:
           name: windows
           path: build/dist/*
 
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Build
+        run: flutter build macos --release
+      - name: Package .dmg
+        run: |
+          v=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          app="build/macos/Build/Products/Release/DhakaFlix Player.app"
+          # Not notarised (no Apple Developer account): ad-hoc sign so it runs on Apple silicon.
+          codesign --force --deep --sign - "$app"
+          stage="$RUNNER_TEMP/dmg"
+          mkdir -p "$stage" dist
+          cp -R "$app" "$stage/"
+          ln -s /Applications "$stage/Applications"
+          cp LICENSE NOTICE.md "$stage/"
+          hdiutil create -volname "DhakaFlix Player" -srcfolder "$stage" -ov -format UDZO "dist/DhakaFlixPlayer-$v-macos-universal.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: dist/*
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [android, linux, windows]
+    needs: [android, linux, windows, macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -167,6 +195,7 @@ jobs:
             echo "| Android (most phones) | \`*-android-arm64-v8a.apk\` |"
             echo "| Android (older 32-bit phones) | \`*-android-armeabi-v7a.apk\` |"
             echo "| Windows 10/11 | \`*-windows-x64-setup.exe\` or the portable \`.zip\` |"
+            echo "| macOS 10.15+ (Intel and Apple silicon) | \`*-macos-universal.dmg\` (not notarised: right-click the app, Open) |"
             echo "| Debian 12+, Ubuntu 24.04+ | \`dhakaflix-player_*_amd64.deb\` |"
             echo "| Ubuntu 22.04 | \`dhakaflix-player_*_ubuntu22.04_amd64.deb\` |"
             echo
