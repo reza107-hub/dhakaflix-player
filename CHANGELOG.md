@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 – macOS
+
+- New macOS app (one .dmg for Intel and Apple silicon Macs, macOS 10.15+).
+  It is not notarised: the first time, right-click the app and choose Open.
+  Picture subtitles (PGS and DVD) work on macOS too.
+
 ## 1.1.3 – Blu-ray subtitles on Android and Windows
 
 - Blu-ray (PGS) picture subtitles now show on Android and Windows, for
